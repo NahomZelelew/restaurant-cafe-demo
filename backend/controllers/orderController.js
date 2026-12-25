@@ -207,7 +207,7 @@ export async function getOrders(req, res) {
   const { status } = validate(listOrdersSchema, req.query);
 
   const [orders] = await pool.execute(
-    `SELECT id, order_code, customer_name, phone, order_type, table_number, address, total_price, status, created_at
+    `SELECT id, order_code, customer_name, phone, order_type, table_number, address, total_price, status, payment_status, payment_method, created_at
     FROM orders
     ${status ? 'WHERE status = ?' : ''}
     ORDER BY created_at DESC, id DESC`,
@@ -248,6 +248,8 @@ export async function getOrders(req, res) {
       address: o.address,
       totalPrice: o.total_price,
       status: o.status,
+      paymentStatus: o.payment_status,
+      paymentMethod: o.payment_method,
       createdAt: o.created_at,
       items: itemsByOrder.get(o.id),
     })),

@@ -7,7 +7,9 @@
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
-    "db:test": "node --input-type=module -e \"import { testConnection, closePool } from './config/db.js'; await testConnection(); await closePool();\""
+    "db:test": "node --input-type=module -e \"import { testConnection, closePool } from './config/db.js'; await testConnection(); await closePool();\"",
+    "seed:admin": "node scripts/seedAdmin.js",
+    "seed:menu": "node scripts/seedMenu.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
