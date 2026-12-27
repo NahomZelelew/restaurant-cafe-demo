@@ -1,0 +1,59 @@
+const USE_MOCKS = import.meta.env.VITE_USE_MOCKS === 'true';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
+/**
+ * @typedef {Object} MenuItem
+ * @property {number} id
+ * @property {string} name
+ * @property {string} category
+ * @property {number} price
+ * @property {string} description
+ * @property {string|null} imageUrl
+ * @property {boolean} isAvailable
+ * @property {boolean} [isFasting]
+ */
+
+const MOCK_MENU = [
+  { id: 1, name: 'Ethiopian Macchiato', category: 'Hot Drinks', price: 65, description: 'Rich double-shot Yirgacheffe espresso layered with velvety steamed milk.', imageUrl: null, isAvailable: true, isFasting: true },
+  { id: 2, name: 'Traditional Jebena Buna', category: 'Hot Drinks', price: 60, description: 'Freshly roasted organic Ethiopian Arabica brewed in a clay jebena, served with popcorn.', imageUrl: null, isAvailable: true, isFasting: true },
+  { id: 3, name: 'Spiced Ethiopian Tea (Shai)', category: 'Hot Drinks', price: 50, description: 'Black tea infused with fresh cinnamon, cloves, and cardamom.', imageUrl: null, isAvailable: true, isFasting: true },
+  { id: 4, name: 'Layered Spris Juice', category: 'Cold Drinks', price: 160, description: 'Thick fresh layers of ripe avocado, mango, and papaya served with a slice of lime.', imageUrl: null, isAvailable: true, isFasting: true },
+  { id: 5, name: 'Special Beef Firfir', category: 'Breakfast', price: 260, description: 'Shredded injera tossed in spicy berbere beef stew, topped with a boiled egg and fresh ayib.', imageUrl: null, isAvailable: true, isFasting: false },
+  { id: 6, name: 'Beyaynetu Fasting Platter', category: 'Main Dishes', price: 340, description: 'Colorful vegan combination of misir wat, kik alicha, gomen, shiro, and beetroot salad on teff injera.', imageUrl: null, isAvailable: true, isFasting: true },
+  { id: 7, name: 'Rosemary Beef Tibs', category: 'Main Dishes', price: 480, description: 'Tender cubes of prime beef sautéed with fresh rosemary, onions, garlic, and jalapeños.', imageUrl: null, isAvailable: true, isFasting: false },
+];
+
+export const api = {
+  /**
+   * Fetch menu items
+   * @returns {Promise<{success: boolean, data: MenuItem[]}>}
+   */
+  async getMenu() {
+    if (USE_MOCKS) {
+      return { success: true, data: MOCK_MENU };
+    }
+    const res = await fetch(`${API_BASE_URL}/menu`);
+    return res.json();
+  },
+
+  /**
+   * Submit a reservation
+   * @param {Object} data
+   * @returns {Promise<{success: boolean, data: Object}>}
+   */
+  async createReservation(data) {
+    if (USE_MOCKS) {
+      const reservations = JSON.parse(localStorage.getItem('mock_reservations') || '[]');
+      const newReservation = { ...data, id: Date.now(), status: 'PENDING' };
+      reservations.push(newReservation);
+      localStorage.setItem('mock_reservations', JSON.stringify(reservations));
+      return { success: true, data: newReservation };
+    }
+    const res = await fetch(`${API_BASE_URL}/reservations`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    return res.json();
+  }
+};
