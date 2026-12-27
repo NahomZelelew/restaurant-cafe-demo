@@ -17,20 +17,21 @@
   --radius-feature: 24px;
 }
 
-:root {
-  background-color: var(--color-cream);
-  color: var(--color-coffee);
-  font-family: var(--font-sans);
-}
+@layer base {
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-coffee);
+    font-family: var(--font-sans);
+  }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif);
-}
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
 
-/* Base link reset */
-a {
-  text-decoration: none;
-  color: inherit;
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
 }
 
 /* Skeleton animation */
