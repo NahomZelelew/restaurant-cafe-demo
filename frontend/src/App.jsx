@@ -2,6 +2,8 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { brand } from './config/brand';
 import { MainLayout } from './layouts/MainLayout';
 import { HomePage } from './pages/HomePage';
+import { MenuPage } from './pages/MenuPage';
+import { ReservePage } from './pages/ReservePage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 
 export function App() {
@@ -10,8 +12,8 @@ export function App() {
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/menu" element={<PlaceholderPage title="Menu" />} />
-          <Route path="/reserve" element={<PlaceholderPage title="Book a Table" />} />
+          <Route path="/menu" element={<MenuPage />} />
+          <Route path="/reserve" element={<ReservePage />} />
 
           {/* Standard package routes only */}
           {brand.isStandard && (
