@@ -9,11 +9,10 @@ if (!['basic', 'standard'].includes(PACKAGE)) {
 export const brand = {
   name: 'Gebeta House',
   amharicName: 'ገበታ',
-  phone: '+251 11 667 2434',
-  address: 'Bole, near Edna Mall, Addis Ababa, Ethiopia',
+  phone: '+251 900 000 000',
+  address: 'Bole, Addis Ababa (sample)',
   hours: {
-    weekdays: '7:00 AM - 10:00 PM',
-    weekends: '8:00 AM - 11:00 PM',
+    daily: '7:00 AM - 11:00 PM daily',
   },
   package: PACKAGE,
   isStandard: PACKAGE === 'standard',

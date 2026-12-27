@@ -188,10 +188,7 @@ export function HomePage() {
               <VisitInfo title="Phone" value={brand.phone} />
               <div className="space-y-4">
                  <h3 className="text-xs uppercase tracking-widest font-bold text-coffee/40">Opening Hours</h3>
-                 <div className="grid grid-cols-2 gap-4">
-                    <div><p className="font-bold">Mon - Fri</p><p className="opacity-70">{brand.hours.weekdays}</p></div>
-                    <div><p className="font-bold">Sat - Sun</p><p className="opacity-70">{brand.hours.weekends}</p></div>
-                 </div>
+                 <p className="text-lg font-medium">{brand.hours.daily}</p>
               </div>
             </div>
           </div>

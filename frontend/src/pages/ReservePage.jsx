@@ -20,7 +20,7 @@ export function ReservePage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Time validation (example: 7 AM - 11 PM)
+    // Time validation (7 AM - 11 PM, matching brand.hours.daily)
     const hour = parseInt(formData.time.split(':')[0]);
     if (hour < 7 || hour >= 23) {
        setError('Please select a time between 7:00 AM and 11:00 PM.');
