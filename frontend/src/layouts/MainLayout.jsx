@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom';
 import { Navigation, MobileTopBar, BottomNav } from '../components/Navigation';
 import { Footer } from '../components/Footer';
+import { CartProvider } from '../lib/cart';
 
 export function MainLayout() {
   return (
@@ -9,7 +10,9 @@ export function MainLayout() {
       <MobileTopBar />
 
       <main className="flex-grow">
-        <Outlet />
+        <CartProvider>
+          <Outlet />
+        </CartProvider>
       </main>
 
       <Footer />

@@ -38,10 +38,6 @@ const MOCK_MENU = [
 ];
 
 export const api = {
-  /**
-   * Fetch menu items
-   * @returns {Promise<{success: boolean, data: MenuItem[]}>}
-   */
   async getMenu() {
     if (USE_MOCKS) {
       return { success: true, data: MOCK_MENU };
@@ -50,11 +46,6 @@ export const api = {
     return res.json();
   },
 
-  /**
-   * Submit a reservation
-   * @param {Object} data
-   * @returns {Promise<{success: boolean, data: Object}>}
-   */
   async createReservation(data) {
     if (USE_MOCKS) {
       const reservations = JSON.parse(localStorage.getItem('mock_reservations') || '[]');
@@ -68,6 +59,62 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
     });
+    return res.json();
+  },
+
+  async createOrder(orderData) {
+    if (USE_MOCKS) {
+      const orders = JSON.parse(localStorage.getItem('mock_orders') || '[]');
+      const suffix = Math.random().toString(36).substring(2, 8).toUpperCase();
+      const orderCode = `ORD-${suffix}`;
+      const newOrder = {
+        id: Date.now(),
+        orderCode,
+        ...orderData,
+        status: 'PENDING',
+        paymentStatus: orderData.paymentMethod === 'CASH' ? 'UNPAID' : 'PENDING',
+        createdAt: new Date().toISOString(),
+      };
+      orders.unshift(newOrder);
+      localStorage.setItem('mock_orders', JSON.stringify(orders));
+      return { success: true, data: newOrder };
+    }
+    const res = await fetch(`${API_BASE_URL}/orders`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(orderData),
+    });
+    return res.json();
+  },
+
+  async payDemo(orderCode, provider) {
+    if (USE_MOCKS) {
+      const orders = JSON.parse(localStorage.getItem('mock_orders') || '[]');
+      const order = orders.find(o => o.orderCode === orderCode);
+      if (!order) return { success: false, message: 'Order not found' };
+      order.paymentStatus = 'PAID';
+      order.paymentMethod = provider;
+      localStorage.setItem('mock_orders', JSON.stringify(orders));
+      return { success: true, paymentStatus: 'PAID', orderCode };
+    }
+    const res = await fetch(`${API_BASE_URL}/payments/demo/pay`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ orderCode, provider }),
+    });
+    return res.json();
+  },
+
+  async verifyChapa(txRef) {
+    if (USE_MOCKS) {
+      const orders = JSON.parse(localStorage.getItem('mock_orders') || '[]');
+      const order = orders.find(o => o.chapaTxRef === txRef);
+      if (!order) return { success: false, message: 'Transaction not found' };
+      order.paymentStatus = 'PAID';
+      localStorage.setItem('mock_orders', JSON.stringify(orders));
+      return { success: true, paymentStatus: 'PAID', orderCode: order.orderCode };
+    }
+    const res = await fetch(`${API_BASE_URL}/payments/chapa/verify/${txRef}`);
     return res.json();
   }
 };
