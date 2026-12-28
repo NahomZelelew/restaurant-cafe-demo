@@ -42,7 +42,7 @@ export function ConfirmationPage() {
             {order.items?.map((item, i) => (
               <div key={i} className="flex justify-between text-sm">
                 <span>{item.name} × {item.quantity}</span>
-                <span>{(item.price * item.quantity).toLocaleString()} ETB</span>
+                <span>{(item.quantity * item.price).toLocaleString()} ETB</span>
               </div>
             ))}
           </div>

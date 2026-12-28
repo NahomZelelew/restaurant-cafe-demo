@@ -69,13 +69,31 @@ export const api = {
 
   async createOrder(orderData) {
     if (USE_MOCKS) {
+      const menuItems = JSON.parse(localStorage.getItem('mock_menu') || '[]');
       const orders = JSON.parse(localStorage.getItem('mock_orders') || '[]');
       const suffix = Math.random().toString(36).substring(2, 8).toUpperCase();
       const orderCode = `ORD-${suffix}`;
+      const enrichedItems = orderData.items.map(i => {
+        const menuItem = menuItems.find(m => m.id === i.menuItemId);
+        return {
+          menuItemId: i.menuItemId,
+          name: menuItem ? menuItem.name : 'Unknown',
+          price: menuItem ? menuItem.price : 0,
+          quantity: i.quantity,
+        };
+      });
+      const totalPrice = enrichedItems.reduce((sum, i) => sum + i.price * i.quantity, 0);
       const newOrder = {
         id: Date.now(),
         orderCode,
-        ...orderData,
+        customerName: orderData.customerName,
+        phone: orderData.phone,
+        orderType: orderData.orderType,
+        tableNumber: orderData.tableNumber,
+        address: orderData.address,
+        items: enrichedItems,
+        totalCount: enrichedItems.reduce((sum, i) => sum + i.quantity, 0),
+        totalPrice,
         status: 'PENDING',
         paymentStatus: orderData.paymentMethod === 'CASH' ? 'UNPAID' : 'PENDING',
         createdAt: new Date().toISOString(),
