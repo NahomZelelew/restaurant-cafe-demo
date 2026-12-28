@@ -2,7 +2,14 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { brand } from './config/brand';
 import { MainLayout } from './layouts/MainLayout';
 import { HomePage } from './pages/HomePage';
-import { PlaceholderPage } from './pages/PlaceholderPage';
+import { MenuPage } from './pages/MenuPage';
+import { ReservePage } from './pages/ReservePage';
+import { CartPage } from './pages/CartPage';
+import { CheckoutPage } from './pages/CheckoutPage';
+import { ConfirmationPage } from './pages/ConfirmationPage';
+import { AdminLoginPage } from './pages/AdminLoginPage';
+import { AdminDashboardPage } from './pages/AdminDashboardPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 export function App() {
   return (
@@ -10,22 +17,21 @@ export function App() {
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/menu" element={<PlaceholderPage title="Menu" />} />
-          <Route path="/reserve" element={<PlaceholderPage title="Book a Table" />} />
+          <Route path="/menu" element={<MenuPage />} />
+          <Route path="/reserve" element={<ReservePage />} />
 
           {/* Standard package routes only */}
           {brand.isStandard && (
             <>
-              <Route path="/order" element={<PlaceholderPage title="Order Online" />} />
-              <Route path="/cart" element={<PlaceholderPage title="Cart" />} />
-              <Route path="/checkout" element={<PlaceholderPage title="Checkout" />} />
-              <Route path="/order/confirmation" element={<PlaceholderPage title="Order Confirmation" />} />
-              <Route path="/admin/login" element={<PlaceholderPage title="Admin Login" />} />
-              <Route path="/admin" element={<PlaceholderPage title="Admin Dashboard" />} />
+              <Route path="/cart" element={<CartPage />} />
+              <Route path="/checkout" element={<CheckoutPage />} />
+              <Route path="/order/confirmation" element={<ConfirmationPage />} />
+              <Route path="/admin/login" element={<AdminLoginPage />} />
+              <Route path="/admin" element={<AdminDashboardPage />} />
             </>
           )}
 
-          <Route path="*" element={<PlaceholderPage title="Page Not Found (404)" />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

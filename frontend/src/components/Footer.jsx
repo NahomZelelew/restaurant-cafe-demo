@@ -18,10 +18,7 @@ export function Footer() {
 
         <div className="space-y-4">
           <h3 className="font-bold text-gold uppercase tracking-wider text-xs">Hours</h3>
-          <ul className="space-y-2 opacity-80 text-sm">
-            <li>Mon - Fri: {brand.hours.weekdays}</li>
-            <li>Sat - Sun: {brand.hours.weekends}</li>
-          </ul>
+          <p className="opacity-80 text-sm">{brand.hours.daily}</p>
         </div>
 
         <div className="space-y-4">

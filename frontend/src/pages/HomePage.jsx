@@ -2,6 +2,7 @@ import { NavLink } from 'react-router-dom';
 import { SmartImage } from '../components/SmartImage';
 import { brand } from '../config/brand';
 import { TibebBorder } from '../components/TibebBorder';
+import { MapEmbed } from '../components/MapEmbed';
 
 export function HomePage() {
   return (
@@ -188,16 +189,11 @@ export function HomePage() {
               <VisitInfo title="Phone" value={brand.phone} />
               <div className="space-y-4">
                  <h3 className="text-xs uppercase tracking-widest font-bold text-coffee/40">Opening Hours</h3>
-                 <div className="grid grid-cols-2 gap-4">
-                    <div><p className="font-bold">Mon - Fri</p><p className="opacity-70">{brand.hours.weekdays}</p></div>
-                    <div><p className="font-bold">Sat - Sun</p><p className="opacity-70">{brand.hours.weekends}</p></div>
-                 </div>
+                 <p className="text-lg font-medium">{brand.hours.daily}</p>
               </div>
             </div>
           </div>
-          <div className="bg-latte rounded-3xl h-[400px] flex items-center justify-center text-coffee/40">
-            Map Placeholder
-          </div>
+          <MapEmbed />
         </div>
       </section>
     </div>
