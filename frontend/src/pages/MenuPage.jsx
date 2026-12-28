@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api';
 import { brand } from '../config/brand';
 import { SmartImage } from '../components/SmartImage';
+import { useCart } from '../lib/use-cart';
 
 const CATEGORIES = ['Breakfast', 'Main Dishes', 'Modern', 'Hot Drinks', 'Cold Drinks'];
 
@@ -157,6 +158,12 @@ export function MenuPage() {
 
 function DishPanel({ dish, close }) {
   const [quantity, setQuantity] = useState(1);
+  const { addToCart } = useCart();
+
+  const handleAddToCart = () => {
+    addToCart(dish, quantity);
+    close();
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-8 bg-coffee/60 backdrop-blur-sm animate-in fade-in duration-200">
@@ -206,7 +213,10 @@ function DishPanel({ dish, close }) {
                 </div>
               </div>
 
-              <button className="w-full bg-cocoa text-cream py-5 rounded-full font-bold text-lg hover:bg-cocoa/90 transition-all active:scale-[0.98] flex justify-between px-10">
+              <button
+                onClick={handleAddToCart}
+                className="w-full bg-cocoa text-cream py-5 rounded-full font-bold text-lg hover:bg-cocoa/90 transition-all active:scale-[0.98] flex justify-between px-10"
+              >
                 <span>Add to order</span>
                 <span>·</span>
                 <span>{(dish.price * quantity).toLocaleString()} ETB</span>

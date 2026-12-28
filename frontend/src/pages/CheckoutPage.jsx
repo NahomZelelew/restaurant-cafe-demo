@@ -1,10 +1,9 @@
-import { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useSearchParams } from 'react-router-dom';
-import { useCart } from '../lib/cart';
+import { Link } from 'react-router-dom';
+import { useCart } from '../lib/use-cart';
 import { api } from '../lib/api';
-import { brand } from '../config/brand';
-import { SmartImage } from '../components/SmartImage';
 
 export function CheckoutPage() {
   const navigate = useNavigate();
@@ -19,12 +18,6 @@ export function CheckoutPage() {
   const [address, setAddress] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-
-  useEffect(() => {
-    if (tableNumber) {
-      setOrderType('Dine-in');
-    }
-  }, [tableNumber]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();

@@ -4,6 +4,11 @@ import { MainLayout } from './layouts/MainLayout';
 import { HomePage } from './pages/HomePage';
 import { MenuPage } from './pages/MenuPage';
 import { ReservePage } from './pages/ReservePage';
+import { CartPage } from './pages/CartPage';
+import { CheckoutPage } from './pages/CheckoutPage';
+import { ConfirmationPage } from './pages/ConfirmationPage';
+import { AdminLoginPage } from './pages/AdminLoginPage';
+import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 
 export function App() {
@@ -18,12 +23,11 @@ export function App() {
           {/* Standard package routes only */}
           {brand.isStandard && (
             <>
-              <Route path="/order" element={<PlaceholderPage title="Order Online" />} />
-              <Route path="/cart" element={<PlaceholderPage title="Cart" />} />
-              <Route path="/checkout" element={<PlaceholderPage title="Checkout" />} />
-              <Route path="/order/confirmation" element={<PlaceholderPage title="Order Confirmation" />} />
-              <Route path="/admin/login" element={<PlaceholderPage title="Admin Login" />} />
-              <Route path="/admin" element={<PlaceholderPage title="Admin Dashboard" />} />
+              <Route path="/cart" element={<CartPage />} />
+              <Route path="/checkout" element={<CheckoutPage />} />
+              <Route path="/order/confirmation" element={<ConfirmationPage />} />
+              <Route path="/admin/login" element={<AdminLoginPage />} />
+              <Route path="/admin" element={<AdminDashboardPage />} />
             </>
           )}
 

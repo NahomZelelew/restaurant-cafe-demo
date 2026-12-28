@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useCart } from '../lib/cart';
+import { useCart } from '../lib/use-cart';
 import { SmartImage } from '../components/SmartImage';
 
 export function CartPage() {

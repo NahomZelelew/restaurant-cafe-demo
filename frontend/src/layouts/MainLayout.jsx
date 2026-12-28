@@ -1,7 +1,7 @@
 import { Outlet } from 'react-router-dom';
 import { Navigation, MobileTopBar, BottomNav } from '../components/Navigation';
 import { Footer } from '../components/Footer';
-import { CartProvider } from '../lib/cart';
+import { CartProvider } from '../lib/cart-provider';
 
 export function MainLayout() {
   return (

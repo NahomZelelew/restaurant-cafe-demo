@@ -40,7 +40,12 @@ const MOCK_MENU = [
 export const api = {
   async getMenu() {
     if (USE_MOCKS) {
-      return { success: true, data: MOCK_MENU };
+      let stored = JSON.parse(localStorage.getItem('mock_menu') || 'null');
+      if (!stored) {
+        stored = MOCK_MENU.map(m => ({ ...m }));
+        localStorage.setItem('mock_menu', JSON.stringify(stored));
+      }
+      return { success: true, data: stored };
     }
     const res = await fetch(`${API_BASE_URL}/menu`);
     return res.json();
