@@ -46,7 +46,7 @@ export function ReservePage() {
 
   if (submitted) {
     return (
-      <div className="max-w-xl mx-auto px-8 py-32 text-center space-y-8 animate-in fade-in zoom-in-95 duration-500">
+      <div className="max-w-xl mx-auto px-8 py-32 text-center space-y-8">
         <div className="w-20 h-20 bg-leaf/10 text-leaf rounded-full flex items-center justify-center mx-auto">
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="20 6 9 17 4 12" />

@@ -166,12 +166,12 @@ function DishPanel({ dish, close }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-8 bg-coffee/60 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center p-0 md:p-8 bg-coffee/60 backdrop-blur-sm">
       <div
         className="absolute inset-0"
         onClick={close}
       />
-      <div className="relative w-full max-w-lg bg-cream rounded-t-[24px] md:rounded-[24px] shadow-2xl overflow-hidden animate-in slide-in-from-bottom-8 md:slide-in-from-bottom-0 duration-300">
+      <div className="relative w-full max-w-lg bg-cream rounded-t-[24px] md:rounded-[24px] shadow-2xl overflow-hidden">
         <button
           onClick={close}
           className="absolute top-4 right-4 z-10 w-10 h-10 bg-cream/80 backdrop-blur-md rounded-full flex items-center justify-center shadow-md text-coffee"
