@@ -2,6 +2,7 @@ import { NavLink } from 'react-router-dom';
 import { SmartImage } from '../components/SmartImage';
 import { brand } from '../config/brand';
 import { TibebBorder } from '../components/TibebBorder';
+import { MapEmbed } from '../components/MapEmbed';
 
 export function HomePage() {
   return (
@@ -192,9 +193,7 @@ export function HomePage() {
               </div>
             </div>
           </div>
-          <div className="bg-latte rounded-3xl h-[400px] flex items-center justify-center text-coffee/40">
-            Map Placeholder
-          </div>
+          <MapEmbed />
         </div>
       </section>
     </div>
