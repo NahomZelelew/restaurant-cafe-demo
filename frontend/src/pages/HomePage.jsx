@@ -3,6 +3,7 @@ import { SmartImage } from '../components/SmartImage';
 import { brand } from '../config/brand';
 import { TibebBorder } from '../components/TibebBorder';
 import { MapEmbed } from '../components/MapEmbed';
+import { IMG } from '../config/images';
 
 export function HomePage() {
   return (
@@ -36,22 +37,19 @@ export function HomePage() {
           <div className="relative order-1 lg:order-2 h-[300px] md:h-[500px]">
             {/* Phone: one rounded dark photo card */}
             <div className="block lg:hidden h-full w-full">
-              <SmartImage
-                alt="Ethiopian coffee ceremony"
-                className="w-full h-full object-cover rounded-3xl"
-              />
+              <SmartImage src={IMG.hero} alt="Ethiopian coffee ceremony" className="w-full h-full object-cover rounded-3xl" />
             </div>
 
             {/* Desktop: Grid of photos around edges */}
             <div className="hidden lg:grid grid-cols-12 grid-rows-12 h-full w-full gap-4">
               <div className="col-span-7 row-span-12">
-                <SmartImage alt="Main dish" className="w-full h-full object-cover rounded-3xl" />
+                <SmartImage src={IMG.story} alt="Main dish" className="w-full h-full object-cover rounded-3xl" />
               </div>
               <div className="col-span-5 row-span-6">
-                <SmartImage alt="Coffee" className="w-full h-full object-cover rounded-3xl" />
+                <SmartImage src={IMG.ceremony} alt="Coffee" className="w-full h-full object-cover rounded-3xl" />
               </div>
               <div className="col-span-5 row-span-6">
-                <SmartImage alt="Interior" className="w-full h-full object-cover rounded-3xl" />
+                <SmartImage src={IMG.hero} alt="Interior" className="w-full h-full object-cover rounded-3xl" />
               </div>
             </div>
           </div>
@@ -87,7 +85,7 @@ export function HomePage() {
         <TibebBorder className="absolute top-0 left-0" />
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="relative h-[400px] lg:h-[600px] rounded-[40px] overflow-hidden order-2 lg:order-1">
-             <SmartImage alt="Traditional coffee ceremony" className="w-full h-full object-cover" />
+             <SmartImage src={IMG.ceremony} alt="Traditional coffee ceremony" className="w-full h-full object-cover" />
              <div className="absolute inset-0 bg-gradient-to-t from-coffee/80 to-transparent"></div>
           </div>
           <div className="space-y-12 order-1 lg:order-2">
@@ -133,7 +131,7 @@ export function HomePage() {
             </div>
           </div>
           <div className="h-[300px] md:h-[400px] rounded-3xl overflow-hidden">
-             <SmartImage alt="The restaurant kitchen" className="w-full h-full object-cover" />
+             <SmartImage src={IMG.hero} alt="The restaurant kitchen" className="w-full h-full object-cover" />
           </div>
         </div>
       </section>
@@ -158,11 +156,11 @@ export function HomePage() {
         <div className="max-w-7xl mx-auto space-y-12">
           <h2 className="text-3xl md:text-4xl font-serif text-coffee text-center">Gallery</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 grid-rows-2 gap-4 h-[500px] md:h-[600px]">
-             <div className="col-span-2 row-span-1 md:row-span-2 rounded-3xl overflow-hidden"><SmartImage alt="Gallery 1" className="w-full h-full object-cover" /></div>
-             <div className="col-span-1 rounded-3xl overflow-hidden"><SmartImage alt="Gallery 2" className="w-full h-full object-cover" /></div>
-             <div className="col-span-1 rounded-3xl overflow-hidden"><SmartImage alt="Gallery 3" className="w-full h-full object-cover" /></div>
-             <div className="col-span-1 rounded-3xl overflow-hidden"><SmartImage alt="Gallery 4" className="w-full h-full object-cover" /></div>
-             <div className="col-span-1 rounded-3xl overflow-hidden"><SmartImage alt="Gallery 5" className="w-full h-full object-cover" /></div>
+             <div className="col-span-2 row-span-1 md:row-span-2 rounded-3xl overflow-hidden"><SmartImage src={IMG.gallery1} alt="Gallery 1" className="w-full h-full object-cover" /></div>
+             <div className="col-span-1 rounded-3xl overflow-hidden"><SmartImage src={IMG.gallery2} alt="Gallery 2" className="w-full h-full object-cover" /></div>
+             <div className="col-span-1 rounded-3xl overflow-hidden"><SmartImage src={IMG.gallery3} alt="Gallery 3" className="w-full h-full object-cover" /></div>
+             <div className="col-span-1 rounded-3xl overflow-hidden"><SmartImage src={IMG.gallery4} alt="Gallery 4" className="w-full h-full object-cover" /></div>
+             <div className="col-span-1 rounded-3xl overflow-hidden"><SmartImage src={IMG.gallery5} alt="Gallery 5" className="w-full h-full object-cover" /></div>
           </div>
         </div>
       </section>
@@ -214,11 +212,11 @@ function CategoryIcon({ name, path }) {
   );
 }
 
-function FavoriteCard({ name, price, fasting }) {
+function FavoriteCard({ name, price, fasting, imageUrl }) {
   return (
     <div className="min-w-[280px] bg-cream border border-latte rounded-[16px] overflow-hidden snap-center group">
        <div className="h-64 overflow-hidden relative">
-          <SmartImage alt={name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <SmartImage src={imageUrl} alt={name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
           {fasting && (
             <div className="absolute top-4 right-4 bg-leaf text-cream text-[10px] font-bold px-2 py-1 rounded-full flex items-center gap-1">
                <span className="w-2 h-2 bg-cream rounded-full"></span> ጾም (Fasting)
