@@ -57,30 +57,49 @@ frontend/
 ├── netlify.toml           # SPA redirects for Netlify
 ├── public/
 │   ├── favicon.svg
-│   └── images/            # drop photos here (see below)
-└── src/
-    ├── components/        # Navigation, Footer, SmartImage, MapEmbed, TibebBorder
-    ├── config/brand.js    # brand constants + package mode
-    ├── layouts/           # MainLayout (nav + footer + cart provider)
-    ├── lib/               # api.js (mock data), cart state
-    └── pages/             # Home, Menu, Reserve, Cart, Checkout, Confirmation, Admin
+│   └── images/            # drop photos here for local hosting
+├── src/
+│   ├── config/
+│   │   ├── brand.js       # brand constants + package mode
+│   │   └── images.js      # image URLs for menu and home page
+│   ├── components/        # Navigation, Footer, SmartImage, MapEmbed, TibebBorder
+│   ├── layouts/           # MainLayout (nav + footer + cart provider)
+│   ├── lib/               # api.js (mock data), cart state
+│   └── pages/             # Home, Menu, Reserve, Cart, Checkout, Confirmation, Admin
+└── README.md
 ```
 
-## Photos
+## Photos & Images
 
-Photo slots use a `SmartImage` component: if an image file is missing it falls back to a labelled placeholder instead of a broken image, so the demo never looks broken.
+Images are loaded from `src/config/images.js` using Wikimedia Commons URLs (CC BY licensed, free for reuse). The `SmartImage` component shows a styled fallback if a URL fails.
 
-Drop photos into `public/images/` with these names to fill every slot:
+### Current image URLs (Wikimedia Commons)
 
-**Dishes** (referenced in `src/lib/api.js` → `MOCK_MENU`):
-- `macchiato.jpg`, `jebena-buna.jpg`, `shai.jpg`, `spris.jpg`
-- `beef-firfir.jpg`, `chechebsa.jpg`, `ful-medames.jpg`
-- `beef-tibs.jpg`, `doro-wat.jpg`, `beyaynetu.jpg`
-- `burger.jpg`, `club-sandwich.jpg`
+**Menu Items (in MOCK_MENU):**
+| Item | Image URL |
+|---|---|
+| Ethiopian Macchiato | injera bread (placeholder) |
+| Jebena Buna | [Coffee ceremony](https://commons.wikimedia.org/wiki/File:Ethiopian_coffee_ceremony_-_Addis_Ababa.jpg) |
+| Spiced Ethiopian Tea | injera bread (placeholder) |
+| Layered Spris Juice | injera bread (placeholder) |
+| Special Beef Firfir | [Injera with stew](https://commons.wikimedia.org/wiki/File:Injera_with_eight_kinds_of_stew.jpg) |
+| Chechebsa | injera bread (placeholder) |
+| Ful Medames | injera bread (placeholder) |
+| Rosemary Beef Tibs | injera bread (placeholder) |
+| Doro Wat | injera bread (placeholder) |
+| Beyaynetu | injera bread (placeholder) |
+| Signature House Double Burger | injera bread (placeholder) |
+| Club Sandwich | injera bread (placeholder) |
 
-**Home page** (referenced in `src/pages/HomePage.jsx`): hero, ceremony, story, gallery, and favorites slots.
-
-> Update `imageUrl` values in `src/lib/api.js` and pass `src` in `HomePage.jsx` once real filenames are final.
+**To swap in local photos:**
+1. Put images in `public/images/` (e.g., `public/images/doro-wat.jpg`)
+2. Edit `src/config/images.js` to use relative paths:
+   ```js
+   export const IMG = {
+     doroWat: 'images/doro-wat.jpg',
+     // ...
+   };
+   ```
 
 ## Build & deploy (Netlify)
 
@@ -107,4 +126,13 @@ Set these environment variables in Netlify (Site settings → Environment variab
 - No real authentication, payments, email, or SMS.
 - Admin "login" is a hard-coded demo credential check.
 - Data resets when the browser's localStorage is cleared.
+- Some dish images use placeholder injera photos (replace with real photos).
 - Sample reviews, phone numbers and address are fictional.
+
+## Sources
+
+All images are from Wikimedia Commons, free under Creative Commons licenses:
+
+- Ethiopian coffee ceremony - [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ethiopian_coffee_ceremony_-_Addis_Ababa.jpg) (CC BY 2.0)
+- Injera with eight kinds of stew - [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Injera_with_eight_kinds_of_stew.jpg) (CC BY-SA 4.0)
+- Injera from ivory teff - [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Injera_from_ivory_teff.jpg) (CC BY-SA 2.0)
